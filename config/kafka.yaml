@@ -1,0 +1,9 @@
+brokers:
+  - localhost:9092
+consumer_group: workflow-engine
+topics:
+  task_started: task.started
+  task_completed: task.completed
+  dead_letter: task.dlq
+
+

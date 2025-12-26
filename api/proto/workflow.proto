@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package workflow;
+
+option go_package = "workflow-engine/api/proto;proto";
+
+service WorkflowService {
+  rpc CreateWorkflow (WorkflowDefinition) returns (WorkflowResponse);
+  rpc ExecuteWorkflow (ExecuteRequest) returns (ExecuteResponse);
+}
+
+message WorkflowDefinition {
+  string name = 1;
+  string definition_yaml = 2;
+}
+
+message ExecuteRequest {
+  string workflow_name = 1;
+}
+
+message WorkflowResponse { string id = 1; }
+message ExecuteResponse { string run_id = 1; }
+
